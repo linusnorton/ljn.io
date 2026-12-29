@@ -76,9 +76,13 @@
 
     @media ($screen-laptop) {
         background-image: url($line-left);
-        background-position: -5px 55%;
+        background-position: -5px 770px;
         background-repeat: no-repeat;
         background-size: 450px 826px;
+
+        @media ($screen-desktop) {
+            background-position: -5px 675px;
+        }
 
         &-1 {
             padding-bottom: 35px;
@@ -92,7 +96,12 @@
 
         &-3 {
             padding-top: 75px;
-            padding-bottom: 130px;
+            padding-bottom: 40px;
+        }
+
+        &-4 {
+            padding-top: 230px;
+            padding-bottom: 230px;
         }
     }
 
@@ -139,14 +148,15 @@
             @media ($screen-laptop) {
                 width: 550px;
                 height: 698px;
-                right: -20px;
+                left: -20px;
+                transform: scaleX(-1);
                 bottom: -20px;
             }
 
             @media ($screen-desktop) {
                 width: 610px;
                 height: 774px;
-                right: 0;
+                left: 0;
                 bottom: -100px;
             }
         }
