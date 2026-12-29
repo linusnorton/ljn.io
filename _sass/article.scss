@@ -76,6 +76,20 @@
             max-width: 100%;
         }
 
+        table {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 8px 10px;
+            border-bottom: solid 1px lighten($color-font, 55%);
+        }
+
+        th:first-child {
+            text-align: left;
+        }
+
         .article-image {
             @media ($screen-tablet) {
                 width: 75%;
