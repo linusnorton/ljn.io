@@ -10,6 +10,8 @@ layout: post
 Swagger has become the de-facto tool for API documentation. Not only does it provide a really good looking UI for the documentation, but it also allows you to validate the every request and response against the API definition.
 {: .article-headline}
 
+**Update, December 2026:** the example project for this guide is no longer public, so I've removed the links to it.
+
 This guide will show you how to set up an example Koa API complete with Swagger documentation and validation. No knowledge of Koa or Swagger is assumed.
 
 ## Setting up an API
@@ -196,8 +198,6 @@ To set up the API validation we can add a new endpoint `/login` that will take a
 
 ```
 
-The full api.yaml can be seen on [GitHub](https://github.com/linusnorton/koa-swagger/blob/master/api.yaml).
-
 Next, we need to add the endpoint and validation middleware. As it's a POST request we'll also need the bodyParser middleware:
 
  ```javascript
@@ -294,7 +294,5 @@ It's quite a helpful, if verbose, response. It tells the client that they have o
 That's it! It doesn't necessarily mean you don't need to provide your own layer of input validation but it certainly covers the most basic cases: missing fields, invalid types etc.
 
 ## Further reading
-
-A full code example of this project can be found on [GitHub](https://github.com/linusnorton/koa-swagger).
 
 Swagger files can become very verbose and there is a lot you can do with them. I recommend using the [Swagger Editor](https://editor.swagger.io/) if only for the very complete example file it contains.

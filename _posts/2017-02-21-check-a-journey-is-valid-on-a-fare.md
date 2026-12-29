@@ -6,16 +6,16 @@ description: Step by step guide on how to check if a journey is valid for a fare
 layout: post
 ---
 
-**Please note this post is now out of date, please check [the wiki](https://github.com/open-track/fares-service/wiki/Fare-Validity) for the latest version.**
+**Update, December 2026:** this post is out of date, and the wiki that replaced it is no longer public. If you want to work with the data yourself, [dtd2mysql](https://planarnetwork.github.io/gb-transit/tools/dtd2mysql/) imports the fares feed into a database and is part of [gb-transit](https://planarnetwork.github.io/gb-transit/).
 
 
-In my previous post we covered the steps needed to [calculate a fare](http://ljn.io/posts/calculating-uk-rail-fares/). Now we're going to validate that a journey is permitted using a fare. The data we need for that is all in the fares feed and as part of that we will be covering the fares restriction data which is a notoriously obtuse set of data.
+In my previous post we covered the steps needed to [calculate a fare](/posts/calculating-uk-rail-fares). Now we're going to validate that a journey is permitted using a fare. The data we need for that is all in the fares feed and as part of that we will be covering the fares restriction data which is a notoriously obtuse set of data.
 
 Please bear in mind that I don't go into the specifics of the data structure as that is defined in [RSPS5045](http://www.atoc.org/download/clientfiles/files/RSPDocuments/RSPS5045%2001-00%20Fares%20and%20Associated%20Data%20Feed%20Interface%20Specification.pdf). 
 
 ## Origin and destination
 
-The first, most basic check is to ensure that the origin and destination of the journey are either the same as the fare, or, the fare origin and destination are group stations that the journey origin and destination are members of. Working out group stations is covered in [calculating a fare](http://ljn.io/posts/calculating-uk-rail-fares/).
+The first, most basic check is to ensure that the origin and destination of the journey are either the same as the fare, or, the fare origin and destination are group stations that the journey origin and destination are members of. Working out group stations is covered in [calculating a fare](/posts/calculating-uk-rail-fares).
 
 One thing to bear in mind is that travel in either direction is permitted for season tickets and travelcards. Travel in the opposite direction is permitted for returns as long as it's within the return validity period.
 

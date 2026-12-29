@@ -11,7 +11,7 @@ layout: post
 </a>
 *traintickets.to - decentralized UK rail tickets*
 
-[Traintickets.to](https://traintickets.to/), the first rail ticketing system built on a blockchain, has launched it's public beta. It represents the first step towards [decentralized travel ticketing](https://planar.network/), as outlined in an [earlier post](https://ljn.io/posts/blockchain-transport/).
+[Traintickets.to](https://traintickets.to/), the first rail ticketing system built on a blockchain, has launched it's public beta. It represents the first step towards decentralized travel ticketing, as outlined in an [earlier post](/posts/blockchain-transport).
 
 Underpinning traintickets.to is an [Ethereum](https://ethereum.org/) smart contract that retails and stores train tickets for all UK operators. Purchases through traintickets.to are made using Ether, Ethereum's in-built currency.  
 
@@ -80,7 +80,7 @@ Traintickets.to has achieved decentralization of retailing and storage. The reta
 
 Decentralizing the fares query process is challenging because of the sheer amount of data. In the UK alone there are over 100 million rail fares when you account for all the stations, ticket types and railcard discounts. It's possible that blockchain [performance improvements](https://medium.com/coinmonks/scaling-solutions-on-ethereum-explained-d970b66e28e5) or [fare simplifications](https://www.bbc.co.uk/news/uk-44032015) will make this more feasible, but both look some way off.
 
-Decentralizing the creation of UK rail tickets is achievable, but it relies on a purely digital ticket standard. The UK has four different digital ticket standards, none of which are widely supported. The most promising is the e-ticket ticket standard which uses an Apple pkpass file with an Aztec barcode. The payload for the pkpass and Aztec barcode could be generated "on-chain" by the contract, which would tie together retailing, creation and storage into a single atomic operation. The problems caused by non-atomic retailing, creation and storage of tickets are are outlined in the [Planar Network whitepaper](https://planar.network/resources/whitepaper.pdf).
+Decentralizing the creation of UK rail tickets is achievable, but it relies on a purely digital ticket standard. The UK has four different digital ticket standards, none of which are widely supported. The most promising is the e-ticket ticket standard which uses an Apple pkpass file with an Aztec barcode. The payload for the pkpass and Aztec barcode could be generated "on-chain" by the contract, which would tie together retailing, creation and storage into a single atomic operation. The problems caused by non-atomic retailing, creation and storage of tickets are are outlined in the [Planar Network whitepaper](https://github.com/planarnetwork/planar-network/blob/master/assets/docs/whitepaper.pdf).
 
 The UK government has [provided £80 million](https://www.gov.uk/government/news/government-plans-80-million-smart-ticketing-rail-revolution) to speed up the adoption of electronic tickets making decentralized ticket creation the next logical step.
 

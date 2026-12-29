@@ -6,14 +6,13 @@ description: Updated fares documentation and the re-release of dtd2mysql
 layout: post
 ---
 
+**Update, December 2026:** the fares guides are no longer public. dtd2mysql is now part of [gb-transit](https://planarnetwork.github.io/gb-transit/).
+
 No real blog as such this month, but I have been busy.
 
 ## Fares Documentation Updated
 
-I've updated the fares guides and in the process I've renamed them. The URLs are now:
-
-- https://github.com/open-track/fares-service/wiki/Fare-Lookup
-- https://github.com/open-track/fares-service/wiki/Fare-Validity
+I've updated the fares guides and in the process I've renamed them to Fare Lookup and Fare Validity.
 
 In general they have been fleshed out a bit with several areas clarified (or corrected). I've also added a bit more information on advance tickets and season tickets. If anyone is interested they are also available in PDF form. 
 

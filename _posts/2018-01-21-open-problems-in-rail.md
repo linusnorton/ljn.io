@@ -12,7 +12,7 @@ layout: post
 
 </div>
 
-In my post covering the [HackTrain event](/hacktrain) I talked about the value of hackathons in the rail industry. The conclusion I came to was that the value is in directly connecting people that know and understand problems in the industry with people that have the technical skills to solve them. Since that time I've had an idea in circulating in my mind that I would create a list of open problems in rail on the off chance that a student or hobbyist wants to have a play with some rail data. Slim chances I know, but it never hurts to throw things out there so here's my list of open problems in rail:
+In my post covering the [HackTrain event](/posts/hacktrain) I talked about the value of hackathons in the rail industry. The conclusion I came to was that the value is in directly connecting people that know and understand problems in the industry with people that have the technical skills to solve them. Since that time I've had an idea in circulating in my mind that I would create a list of open problems in rail on the off chance that a student or hobbyist wants to have a play with some rail data. Slim chances I know, but it never hurts to throw things out there so here's my list of open problems in rail:
 
 ## 1) Identifying targets for rail electrification 
 

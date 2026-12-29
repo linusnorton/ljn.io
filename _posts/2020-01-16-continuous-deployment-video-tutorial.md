@@ -7,7 +7,7 @@ description: >-
 layout: post
 ---
 
-Following last month's [guide to continuous deployment with Travis CI and PM2](/posts/2019-12-03-continuous-deployment-on-a-budget) is a video tutorial delivered as part of Solirius' internal training.
+Following last month's [guide to continuous deployment with Travis CI and PM2](/posts/continuous-deployment-on-a-budget) is a video tutorial delivered as part of Solirius' internal training.
 
 <iframe width="800" height="450" src="https://youtube.com/embed/krWcDP4LRT8" frameborder="0" allowfullscreen></iframe>
 

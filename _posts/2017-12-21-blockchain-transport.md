@@ -6,7 +6,7 @@ description: Introducing The Planar Network, a platform for integrated multi-mod
 layout: post
 ---
 
-A few months ago I gave a [high level overview of blockchain technology](http://ljn.io/posts/blockchain-introduction/) and promised to show how blockchain technology might be useful in the transport industry. In this post I'll introduce The Planar Network, a platform for interoperable multi-modal travel based on blockchain technology.
+A few months ago I gave a [high level overview of blockchain technology](/posts/blockchain-introduction) and promised to show how blockchain technology might be useful in the transport industry. In this post I'll introduce The Planar Network, a platform for interoperable multi-modal travel based on blockchain technology.
 
 ## Public Transport Networks
 
@@ -32,7 +32,7 @@ Both of these types of transport network have problems that can be solved using 
 
 ## Blockchain Technology
 
-As covered in [my previous post](http://ljn.io/posts/blockchain-introduction/), blockchain technology was introduced as a means to perform financial transactions over a peer-to-peer network, removing the need for a central trusted authority. Initially the blockchain was tied to an in-built currency but recently the concept has been expanded to include programmable smart contracts. These smart contracts enable us to model any business transaction in a peer-to-peer network. 
+As covered in [my previous post](/posts/blockchain-introduction), blockchain technology was introduced as a means to perform financial transactions over a peer-to-peer network, removing the need for a central trusted authority. Initially the blockchain was tied to an in-built currency but recently the concept has been expanded to include programmable smart contracts. These smart contracts enable us to model any business transaction in a peer-to-peer network. 
 
 Using a blockchain and smart contracts we can create a platform that integrates isolated transport networks without all the pitfalls of interoperable networks. 
 

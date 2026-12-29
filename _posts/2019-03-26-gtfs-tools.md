@@ -223,5 +223,3 @@ And run on the CLI:
 ```
 eurostar2gtfs eurostar.txt gtfs.zip
 ```
-
-Alternatively you can get the latest file from the [Planar Network GTFS feeds page](https://planar.network/projects/feeds).

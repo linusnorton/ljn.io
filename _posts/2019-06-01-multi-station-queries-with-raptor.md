@@ -28,6 +28,6 @@ Note that unlike the destinations this does not guarantee a result for every ori
 
 ## Filtering
 
-If the target origin and destinations are geographically close it is likely there will be a lot of duplication and similar results. In order to ensure that there are no irrelevant journeys a [filter](/posts/2019-04-15-an-algorithm-for-pareto-optimal-journeys) should be applied to the results.
+If the target origin and destinations are geographically close it is likely there will be a lot of duplication and similar results. In order to ensure that there are no irrelevant journeys a [filter](/posts/an-algorithm-for-pareto-optimal-journeys) should be applied to the results.
 
 There is a reference implementation of [Raptor multi-station queries](https://www.github.com/planarnetwork/raptor) on GitHub.

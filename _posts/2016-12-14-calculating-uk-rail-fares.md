@@ -6,15 +6,15 @@ description: Calculating rail fares in the UK is a complicated process with no f
 layout: post
 ---
 
-**Please note this post is now out of date, please check [the wiki](https://github.com/open-track/fares-service/wiki/Fare-Lookup) for the latest version.**
+**Update, December 2026:** this post is out of date, and the wiki that replaced it is no longer public. If you want to work with the data yourself, [fares-source](https://github.com/planarnetwork/gb-transit/tree/master/libs/fares-source) loads the fares feed and is part of [gb-transit](https://planarnetwork.github.io/gb-transit/).
 
 Although the UK rail fare data is often described as "open" I would actually describe it as available rather than open. Rail Delivery Group (formerly ATOC) are the holders of the data and before handing it over you need to agree to a fairly restrictive license and sign up for an account that can be disabled at their discretion. On top of that the data is only updated three times a year whereas the [commercial data](dtdportal.atocrsp.org) is updated daily. 
 
-What's worse is that the data is almost entirely meaningless to anyone not working in the industry. Using the data to calculate rail fares is a complicated process and there is no formal documentation public or private. This guide covers the basics of looking up a fare and working out how much a train ticket should cost. The information presented in this blog post is also available in a [wiki](https://github.com/open-track/fares-service/wiki/Calculating-UK-Rail-Fares).
+What's worse is that the data is almost entirely meaningless to anyone not working in the industry. Using the data to calculate rail fares is a complicated process and there is no formal documentation public or private. This guide covers the basics of looking up a fare and working out how much a train ticket should cost.
 
 It should also be noted that Advance tickets are quota controlled by a centralised yield management system called New Reservation System or commonly National Reservation System. Access to this requires a leased line and several thousand pounds so unless you are quite serious about fares I'm going to assume Advance tickets are off the table. It's a shame as they are the cheapest fares. The NRS system is currently being re-written but the new version will not be publically available either.
 
-This post only covers fares in the [ATOC fares feed](http://data.atoc.org/). Much of the information in this guide is derived from the [RSP specification of the feed](http://www.atoc.org/download/clientfiles/files/RSPDocuments/RSPS5045%2001-00%20Fares%20and%20Associated%20Data%20Feed%20Interface%20Specification.pdf). Unfortunately there are always additional rules that are no in the data, or written down anywhere. I will update the wiki as I'm made aware of them.
+This post only covers fares in the [ATOC fares feed](http://data.atoc.org/). Much of the information in this guide is derived from the [RSP specification of the feed](http://www.atoc.org/download/clientfiles/files/RSPDocuments/RSPS5045%2001-00%20Fares%20and%20Associated%20Data%20Feed%20Interface%20Specification.pdf). Unfortunately there are always additional rules that are no in the data, or written down anywhere.
 
 ## Query Structure
 
@@ -25,7 +25,7 @@ The basic structure of a query is:
  - date 
  - passengers
    - passenger type (Adult or Child)
- - railcards (optional List of [RailcardCode](https://github.com/open-track/fares-service/wiki/Railcard-Code))
+ - railcards (optional List of RailcardCode)
 
 These are the bare minimum fields required to perform a query rather than a comprehensive list.
 
@@ -46,7 +46,7 @@ Unfortunately London Terminals is a bit of a special case in that it is a group 
 
 ## Fare Querying
 
-Fares are split into two primary groups; [flow fares](https://github.com/open-track/fares-service/wiki/Flow-Fares) and [non-derivable fares (https://github.com/open-track/fares-service/wiki/NDFs)](Non-Derivable-Fares). Flow fares are considered the norm even though there are more NDFs. It should be noted that NDFs override flow fares (as we will see later).
+Fares are split into two primary groups; flow fares and non-derivable fares (NDFs). Flow fares are considered the norm even though there are more NDFs. It should be noted that NDFs override flow fares (as we will see later).
 
 When looking up either type of date you should respect the start and end date ranges and the quote date as defined in the flow and NDF files. The start and end date ranges are for the query target time and the quote date is for the date of the query itself (the current date).
 

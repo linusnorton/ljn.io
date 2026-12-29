@@ -6,6 +6,8 @@ description: An incomplete guide to building a journey planner using transfer pa
 layout: post
 ---
 
+**Update, December 2026:** the original PHP code for this post is no longer public. The same algorithms are now available in TypeScript as the [connection scan algorithm](https://github.com/planarnetwork/connection-scan-algorithm) and the [transfer pattern planner](https://github.com/planarnetwork/transfer-pattern-planner).
+
 Having studied graph theory at university and also having the misfortune of working in the rail industry building a journey planner has always been my holy grail of pet projects. It's a problem I've approached a number of times using different graph theory algorithms but I've never been able to produce something that worked in practice.
 
 In this post I'll run through some of the approaches I tried and how I eventually came to a successful implementation. Note that I'm just an amateur journey planner and I'd be interested in hearing some more from seasoned veterans.
@@ -72,11 +74,11 @@ Service2, A, C, 1007, 1012
 
 ### Conversion
 
-In order to apply the CSA we need to convert our GTFS timetable structure to a list of connections. Pieter Colpaert has written a [tool to do just that](https://github.com/linkedconnections/gtfs2lc) but I just used a rather [dirty MySQL query](https://github.com/linusnorton/journey-planner/blob/master/bin/import-data#L47) (improvements welcome!).
+In order to apply the CSA we need to convert our GTFS timetable structure to a list of connections. Pieter Colpaert has written a [tool to do just that](https://github.com/linkedconnections/gtfs2lc) but I just used a rather dirty MySQL query (improvements welcome!).
 
 ## Implementing the Connection Scan Algorithm
 
-Now we have the data we need in the format we need it we can implement the CSA. The best thing to do is to refer to the [reference implementations](https://github.com/captaintrain/csa-challenge) or [my own in PHP](https://github.com/linusnorton/journey-planner/blob/master/lib/Algorithm/ConnectionScanner.php).
+Now we have the data we need in the format we need it we can implement the CSA. The best thing to do is to refer to the [reference implementations](https://github.com/captaintrain/csa-challenge) or [my own](https://github.com/planarnetwork/connection-scan-algorithm).
 
 Done that? Great. It’s still slow isn’t it?
 
@@ -104,7 +106,7 @@ Now we just need to look up services that go from A→B, B→C and A→C and wea
 
 ## Schedule Planner
 
-I didn’t quite know what to call this new planner but it looks up schedules so I called it a schedule planner.  [My implementation](https://github.com/linusnorton/journey-planner/blob/master/lib/Algorithm/SchedulePlanner.php) does a SELECT query to get the relevant schedules and iterates over each connection for the first leg to find a path to the destination.
+I didn’t quite know what to call this new planner but it looks up schedules so I called it a schedule planner.  My implementation does a SELECT query to get the relevant schedules and iterates over each connection for the first leg to find a path to the destination.
 
 The data structure returned is a bit odd as many transfer patterns are mixed into a single result. I’ll extend our earlier example to include another service that involves a change at B in order to get to C.
 
@@ -135,7 +137,7 @@ This approach is a bit naive as those services may be cheaper, or better in othe
 
 As you might imagine calculating the transfer patterns takes a bit of time. We need to run the CSA for 2500 \* 2500 station combinations. What's more, we need to run it at different times of the day to ensure that we have a good variety of transfer patterns. To get started I chose Monday, Friday, Saturday, Sunday at 7am, 9am, 11am, 3pm, 5pm, 7pm, 10pm, 11pm for the next week and then the month after that. This equates to 2500 \* 2500 \* 4 \* 8 \* 2 journey plans. I ended up with even more.
 
-In order to make this more palatable I modified my implementation of the Connection Scan Algorithm to generate a [minimum spanning tree in a single pass](https://github.com/linusnorton/journey-planner/blob/master/lib/Algorithm/ConnectionScanner.php). This is quite a big win as one pass of the CSA can now generate transfer patterns for 2500 stations.
+In order to make this more palatable I modified my implementation of the Connection Scan Algorithm to generate a minimum spanning tree in a single pass. This is quite a big win as one pass of the CSA can now generate transfer patterns for 2500 stations.
 
 It’s also the type of work that can be done in parallel. Each station can be processed individually allowing you to run 2500 parallel jobs. It could be expanded further but I didn’t have that many cores available.
 On a reasonably fast consumer PC this processing takes about 6-8 hours. One thing I was surprised by was that the number of transfer patterns kept increasing well beyond what I thought would be the point of diminishing returns. It turns out that this Sunday often looks very different to a Sunday next month as things like engineering works get scheduled in at late notice.
@@ -150,7 +152,7 @@ At this point I finally had a journey planner that worked. It wasn’t long befo
 
 The Connection Scan Algorithm is fundamentally geared towards optimizing arrival time and this causes a few bits of odd behaviour where journeys with multiple changes are favoured over journeys with fewer changes just because they arrive slightly sooner or even at the same time.
 
-I created a modified version of the [Connection Scan Algorithm that favours journeys with fewer changes](https://github.com/linusnorton/journey-planner/blob/master/lib/Algorithm/MinimumChangesConnectionScanner.php) and also made sure that for my filtering algorithm the tie breaker between two journeys was the one with the fewest changes.
+I created a modified version of the Connection Scan Algorithm that favours journeys with fewer changes and also made sure that for my filtering algorithm the tie breaker between two journeys was the one with the fewest changes.
 
 The results are still sub-optimal in some cases as there can be many places you can change along a route where two services run in parallel. Ideally the journey planner should either pick the largest station or change you at the last possible moment, by default the CSA will change services as soon as possible. That determines the transfer pattern which then determines the journey the schedule planner creates.
 
@@ -158,9 +160,9 @@ The results are still sub-optimal in some cases as there can be many places you 
 
 There we have it, a functional journey planner. All in all it's taken me about two months of work in my spare time but I'm happy with the results so far. I haven’t done anything new, I'm just standing on the shoulders of giants.
 
-Please check out [the code](https://github.com/linusnorton/journey-planner/) and the [live demo](http://traintickets.to) and [let me know what you think](https://www.twitter.com/linusnorton). I'm particularly interested in hearing from people that are better at digesting the academic papers as I understand Hannah Bast's [follow up paper](http://epubs.siam.org/doi/abs/10.1137/1.9781611974317.2) covers how to scale this approach to continental size data sets. I'm not even sure my idea of a transfer pattern is the same as the original paper's.
+Please check out [the code](https://github.com/planarnetwork/transfer-pattern-planner) and the [live demo](http://traintickets.to) and [let me know what you think](https://www.twitter.com/linusnorton). I'm particularly interested in hearing from people that are better at digesting the academic papers as I understand Hannah Bast's [follow up paper](http://epubs.siam.org/doi/abs/10.1137/1.9781611974317.2) covers how to scale this approach to continental size data sets. I'm not even sure my idea of a transfer pattern is the same as the original paper's.
 
-I haven't covered dealing with things like group stations, interchange time and transfers (walking, tube, etc) as they were mostly trivial and you can check my implementation of the [Connection Scan Algorithm](https://github.com/linusnorton/journey-planner/blob/master/lib/Algorithm/ConnectionScanner.php). If anyone is interested let me know and I will follow up this post.
+I haven't covered dealing with things like group stations, interchange time and transfers (walking, tube, etc) as they were mostly trivial and you can check my implementation of the [Connection Scan Algorithm](https://github.com/planarnetwork/connection-scan-algorithm). If anyone is interested let me know and I will follow up this post.
 
 There are many more topics that I haven’t yet covered – live running information, fares, service reliability, more routing options. Fares in the UK [are a bit of a minefield](http://www.thetimes.co.uk/article/crackdown-on-rail-firms-for-hiding-cheap-fares-n5j7zvbvf) so naturally that seems like a good one to look into next.
 
